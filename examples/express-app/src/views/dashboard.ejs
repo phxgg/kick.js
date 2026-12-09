@@ -14,12 +14,10 @@
 
     <div class="container">
       <div class="card profile">
-        <% if (user.image) { %>
-        <img src="<%= user.image %>" alt="" />
-        <% } %>
+        <img src="<%= me.profilePicture %>" alt="" />
         <div>
-          <h2><%= user.name || user.email %></h2>
-          <p>Kick user ID: <%= user.kickUserId %></p>
+          <h2><%= me.name %></h2>
+          <p>Kick user ID: <%= me.userId %></p>
           <p>Scopes: <%= scopes.length ? scopes.join(', ') : 'none' %></p>
         </div>
       </div>
@@ -31,7 +29,7 @@
           <code>pong!</code> whenever someone sends <code>!ping</code> in your chat.
         </p>
         <% if (chatSubscribed) { %>
-        <p class="empty">Already subscribed - see it in the table below.</p>
+        <p class="empty">Subscribed - try <code>!ping</code> in your chat. Logging out doesn't stop the bot; unsubscribe below.</p>
         <% } else { %>
         <form method="post" action="/dashboard/events/subscribe">
           <button class="btn" type="submit">Subscribe to chat messages</button>
