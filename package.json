@@ -14,7 +14,7 @@
     "ncu:check": "npx npm-check-updates -x @types/node --deep",
     "ncu:update": "npx npm-check-updates -u -x @types/node --deep",
     "bump-deps": "npm run ncu:update && npm i && git add . && git commit -m \"chore: bump deps\"",
-    "build": "npm run build -w @phxgg/kick.js && npm run build -w kick-js-example-express",
+    "build": "npm run build -w @phxgg/kick.js",
     "build:sdk": "npm run build -w @phxgg/kick.js",
     "type:check": "npm run type:check -w @phxgg/kick.js && npm run type:check -w kick-js-example-express",
     "dev:example": "npm run dev -w kick-js-example-express",
@@ -23,14 +23,14 @@
     "format": "oxfmt"
   },
   "devDependencies": {
-    "globals": "^17.9.0",
+    "globals": "^17.15.0",
     "jiti": "^2.7.0",
-    "oxfmt": "^0.63.0",
-    "oxlint": "^1.78.0"
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009"
   },
   "allowScripts": {
     "esbuild@0.28.1": true,
-    "fsevents@2.3.3": true,
-    "@swc/core@1.15.47": true
+    "fsevents@2.3.3": true
   }
 }

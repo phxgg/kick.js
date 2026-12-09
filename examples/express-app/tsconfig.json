@@ -3,28 +3,15 @@
     "module": "nodenext",
     "target": "esnext",
     "moduleResolution": "nodenext",
-    "removeComments": true,
-    "emitDecoratorMetadata": true,
-    "experimentalDecorators": true,
+    "noEmit": true,
     "isolatedModules": true,
-    "sourceMap": true,
-    "resolveJsonModule": true,
-    "outDir": "./dist",
-    "rootDir": "../..",
-    "incremental": true,
     "skipLibCheck": true,
-    "strictNullChecks": true,
-    "noImplicitAny": false,
-    "strictBindCallApply": false,
-    "forceConsistentCasingInFileNames": false,
-    "noFallthroughCasesInSwitch": false,
     "strict": true,
     "paths": {
-      "@/*": ["./src/*"],
+      // tsc and tsx use the SDK source directly, so `npm run dev` needs no SDK build step
       "@phxgg/kick.js": ["../../packages/kick.js/src/index.ts"]
     },
     "types": ["node"]
   },
-  "include": ["./src/**/*", "./src/**/*.d.ts"],
-  "exclude": ["node_modules", "dist", "**/*.test.ts"]
+  "include": ["./src/**/*"]
 }

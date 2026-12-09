@@ -62,16 +62,23 @@ The client registers itself in the global event manager when you subscribe to ev
 
 ### Generate authorization URL
 
-Redirect your user to this URL to begin the authorization flow. Store the `codeVerifier` in the session - you'll need it in the next step.
+Redirect your user to this URL to begin the authorization flow. Store the `codeVerifier` and `state` in the session - you'll need them in the next step.
 
 ```ts
-const { url, codeVerifier } = await client.oauth.generateAuthorizeURL();
+import { Scope } from '@phxgg/kick.js';
+
+const { url, codeVerifier, state } = await client.oauth.generateAuthorizeURL({
+  scopes: [Scope.USER_READ, Scope.CHAT_WRITE], // defaults to every scope: request only what you need
+});
 // redirect user to `url`
 ```
 
 ### Exchange code for token
 
+Kick redirects back to your `redirectUri` with `code` and `state` query params. Reject the request if `state` doesn't match the one you stored - it protects the login against CSRF.
+
 ```ts
+if (req.query.state !== storedState) throw new Error('OAuth state mismatch');
 const token = await client.oauth.exchangeToken(code, codeVerifier);
 client.setToken(token);
 ```

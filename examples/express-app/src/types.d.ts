@@ -1,20 +1,19 @@
-// oxlint-disable typescript/no-empty-object-type
 import type { KickClient } from '@phxgg/kick.js';
 
-import type { IUser } from '@/models/User.ts';
-import type { EnvSchema } from '@/validators/env.validator.ts';
-
 declare global {
-  namespace NodeJS {
-    interface ProcessEnv extends EnvSchema {}
-  }
   namespace Express {
-    interface User extends IUser {}
     interface Request {
+      /** Set by `requireLogin` (web.routes.ts). */
       kick?: KickClient;
-      user?: User;
-      rawBody?: Buffer;
     }
+  }
+}
+
+declare module 'express-session' {
+  interface SessionData {
+    kickUserId: string;
+    /** Between the redirect to Kick and the OAuth callback. */
+    oauth: { codeVerifier: string; state: string };
   }
 }
 

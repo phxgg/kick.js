@@ -56,27 +56,34 @@ export class OAuth {
 
   /**
    * Generate the URL where users can authorize your application.
-   * @returns An object containing the authorization URL and the code verifier.
+   *
+   * Store the returned `codeVerifier` and `state` (e.g. in the session). In the callback, reject the
+   * request unless its `state` query param equals the stored one, then pass `codeVerifier` to `exchangeToken()`.
+   *
+   * @param options.scopes Scopes to request. Defaults to every scope; request only what your app needs.
+   * @param options.state Anti-CSRF value echoed back to the callback. Defaults to a random value.
+   * @returns An object containing the authorization URL, the code verifier and the state.
    */
-  async generateAuthorizeURL(): Promise<{
+  async generateAuthorizeURL(options: { scopes?: Scope[]; state?: string } = {}): Promise<{
     url: string;
     codeVerifier: string;
+    state: string;
   }> {
     const authorizeUrl = new URL(`${this.OAUTH_URL}/oauth/authorize`);
-    const scopes = Object.values(Scope);
+    const scopes = options.scopes ?? Object.values(Scope);
+    const state = options.state ?? generateCodeVerifier(32);
 
-    // Generate a code challenge from the verifier (async)
     const codeVerifier = generateCodeVerifier();
     const codeChallenge = generateCodeChallenge(codeVerifier);
 
     authorizeUrl.searchParams.append('client_id', this.clientId);
     authorizeUrl.searchParams.append('response_type', 'code');
     authorizeUrl.searchParams.append('redirect_uri', this.requireRedirectUri());
-    authorizeUrl.searchParams.append('state', 'your_state');
+    authorizeUrl.searchParams.append('state', state);
     authorizeUrl.searchParams.append('scope', scopes.join(' '));
     authorizeUrl.searchParams.append('code_challenge', codeChallenge);
     authorizeUrl.searchParams.append('code_challenge_method', 'S256');
-    return { url: authorizeUrl.toString(), codeVerifier };
+    return { url: authorizeUrl.toString(), codeVerifier, state };
   }
 
   /**
