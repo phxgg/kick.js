@@ -26,6 +26,8 @@ export function handleError(response: Response) {
       throw new RateLimitError();
     case 500:
       throw new InternalServerError();
+    default:
+      throw new Error(`Kick API request failed with status ${response.status}`);
   }
 }
 
