@@ -172,17 +172,23 @@ export class OAuth {
   }
 
   /**
-   * Revoke an access or refresh token.
+   * Revoke an access or refresh token. Revoking either one revokes both.
    * @param token The token to revoke.
-   * @param tokenHintType The type of token being revoked (access or refresh, defaults to access token).
+   * @param tokenTypeHint The type of token being revoked (access or refresh, defaults to access token).
    */
-  async revokeToken(token: string, tokenHintType: TokenHintType = TokenHintType.ACCESS_TOKEN): Promise<void> {
+  async revokeToken(token: string, tokenTypeHint: TokenHintType = TokenHintType.ACCESS_TOKEN): Promise<void> {
     const tokenUrl = `${this.OAUTH_URL}/oauth/revoke`;
-    const response = await fetch(`${tokenUrl}?token=${token}&token_hint_type=${tokenHintType}`, {
+    const credentials = Buffer.from(`${this.clientId}:${this.clientSecret}`).toString('base64');
+    const response = await fetch(tokenUrl, {
       method: 'POST',
       headers: {
+        Authorization: `Basic ${credentials}`,
         'Content-Type': 'application/x-www-form-urlencoded',
       },
+      body: new URLSearchParams({
+        token,
+        token_type_hint: tokenTypeHint,
+      }),
     });
 
     if (!response.ok) {

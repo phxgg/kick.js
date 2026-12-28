@@ -23,7 +23,10 @@ export const KICK_BASE_URL = 'https://api.kick.com/public';
 export interface KickClientOptions {
   clientId: string;
   clientSecret: string;
-  /** OAuth redirect URI. Required only for `oauth.generateAuthorizeURL()` and `oauth.exchangeToken()`. */
+  /**
+   * OAuth redirect URI. Must exactly match one registered on your Kick app.
+   * Required only for `oauth.generateAuthorizeURL()` and `oauth.exchangeToken()`.
+   */
   redirectUri?: string;
 }
 

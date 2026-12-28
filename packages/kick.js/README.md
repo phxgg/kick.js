@@ -38,7 +38,7 @@ import { KickClient } from '@phxgg/kick.js';
 const client = new KickClient({
   clientId: 'YOUR_CLIENT_ID',
   clientSecret: 'YOUR_CLIENT_SECRET',
-  redirectUri: 'https://yourapp.com/oauth/callback', // required for OAuth flows
+  redirectUri: 'https://yourapp.com/oauth/callback', // required for OAuth flows, must exactly match one registered on your Kick app
 });
 ```
 
@@ -100,6 +100,8 @@ client.setToken(refreshed);
 ```
 
 ### Revoke a token
+
+Revoking either the access token or the refresh token revokes both.
 
 ```ts
 import { TokenHintType } from '@phxgg/kick.js';
